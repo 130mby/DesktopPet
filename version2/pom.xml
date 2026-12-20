@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  pom.xml = the "project description" for Maven (the most widely used Java build tool).
+
+  WHY DO WE NEED THIS FILE?
+  - In version1 you had to download JavaFX yourself, type long javac/java commands and stand in
+    exactly the right folder. Nobody knew which JavaFX version was required.
+  - With Maven you just type:  mvn javafx:run   (run the app)   or   mvn test   (run the tests).
+    Maven downloads JavaFX and JUnit automatically, in the versions declared below.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- The project's unique "address": groupId (organisation) + artifactId (project name) + version -->
+  <groupId>com.desktoppet</groupId>
+  <artifactId>desktop-pet</artifactId>
+  <version>2.0.0</version>
+  <name>DesktopPet</name>
+
+  <properties>
+    <!-- Java 21 is an LTS release (long-term support). It allows records, new switch, var... -->
+    <maven.compiler.release>21</maven.compiler.release>
+    <!-- Always use UTF-8 so non-ASCII characters in the source do not break the build -->
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <javafx.version>21.0.5</javafx.version>
+    <junit.version>5.11.4</junit.version>
+  </properties>
+
+  <dependencies>
+    <!-- javafx-controls: provides Tooltip, Button... It pulls in javafx-graphics (Scene, Stage, ImageView). -->
+    <dependency>
+      <groupId>org.openjfx</groupId>
+      <artifactId>javafx-controls</artifactId>
+      <version>${javafx.version}</version>
+    </dependency>
+
+    <!-- JUnit 5: a library for writing unit tests. scope=test means it is used ONLY when testing
+         and is not packaged into the real app. -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>${junit.version}</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- Plugin that runs the tests (Maven's default version is too old to understand JUnit 5) -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.2</version>
+      </plugin>
+
+      <!-- Plugin that lets you run JavaFX with:  mvn javafx:run -->
+      <plugin>
+        <groupId>org.openjfx</groupId>
+        <artifactId>javafx-maven-plugin</artifactId>
+        <version>0.0.8</version>
+        <configuration>
+          <mainClass>com.desktoppet.DesktopPetApp</mainClass>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
