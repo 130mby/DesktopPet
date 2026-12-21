@@ -1,0 +1,73 @@
+desktop_pet_idea
+
+<Ideas>
+(Status icons >> '-': done, 'x': in progress, ' ': not started)
+
+Main functions:
+- interact with user: pet, provoke, ...
+- be adorable play pals
+
+Characters: Tara, Anon, Kage, Bould, T
+
+Backgrounds:
+- bg0 (no background)		x
+- bg1 (bedroom)			
+- bg2 (outdoor field)		
+- bg3 (fireplace)		
+
+Actions:
+- idle0 (no event)					-
+- idle1 (idle for over xx seconds)			
+- idle2 (idle for over xx seconds)			
+- rest (idle for over xx seconds)			-
+- hover (mouse moved event on head when idle0)		-
+- pet0 (mouse dragged event on head when idle0)		-
+- pet1 (mouse dragged event on head when idle1)		
+- pet2 (mouse dragged event on head when idle2)		
+- restPet (mouse dragged event on head when rest)	-
+- call0 (mouse clicked event on body when idle0)	-
+- call1 (mouse clicked event on body when idle1)	
+- call2 (mouse clicked event on body when idle2)	
+- restCall (mouse clicked event on body when rest)	-
+- ..
+
+Action Transitions:
+- idle0ToIdle1		
+- idle0ToIdle2		
+- idle0ToRest		x
+- idle0ToHover		-
+- idle0ToCall0		x
+
+- idle1ToIdle0		
+- idle1ToCall1		
+
+- idle2ToIdle0		
+- idle2ToCall2		
+
+- restToIdle0		x
+- restToRestCall	x
+
+- call0ToIdle0		x
+- call1ToIdle1		
+- call2ToIdle2		
+- restCallToRest	x
+
+Menu Buttons (hidden, appears when doing 'calls', disappears after x seconds)
+- exit (Exit the application)						-
+- minimize (Minimize the application)					
+- volume (Adjust character's volume)					
+- status (Reveals time spent, current character info and bond level)	 
+
+Idea board (Will implement next after everything is developed)
+- Add global listener event (keyboard typing = study(idle2), etc.)	
+- Allow user to move pet's position(window)				
+- Max bond 10 unlocks new background/animations				
+
+
+// <Codes to comeback>
+
+<node>.setCursor(ImageCursor(Image, double, double))
+<Stage>.getIcons().add(Image);
+Timeline(Keyframe(Duration, EventHandler<MouseEvent>)
+stage.hide();
+String resourcePath = getClass().getResource("/images/my_photo.png").toExternalForm();
