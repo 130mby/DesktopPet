@@ -47,6 +47,8 @@ public class PetView extends StackPane {
         this.clockWatcher = new Timeline(new KeyFrame(Duration.minutes(1), e -> refreshTimeOfDay()));
         clockWatcher.setCycleCount(Timeline.INDEFINITE);
         clockWatcher.play();
+
+        show(PetState.IDLE);
     }
 
     public void stop()
