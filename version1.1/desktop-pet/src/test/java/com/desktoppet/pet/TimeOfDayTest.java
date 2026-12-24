@@ -32,8 +32,8 @@ public class TimeOfDayTest
     }
 
     @Test
-    void afterMidnightIsDayInCurrentRules()
+    void dawnIsNightInCurrentRules()
     {
-        assertEquals(TimeOfDay.DAY, TimeOfDay.at(LocalTime.of(8, 0)));
+        assertEquals(TimeOfDay.NIGHT, TimeOfDay.at(LocalTime.of(6, 0)));
     }
 }

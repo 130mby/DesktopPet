@@ -8,7 +8,7 @@ public enum TimeOfDay {
 
     public static TimeOfDay at(LocalTime time)
     {
-        return (time.getHour() < 19 && time.getHour() > 9) ? DAY : NIGHT;
+        return (time.getHour() < 19 && time.getHour() > 6) ? DAY : NIGHT;
     }
 
     public static TimeOfDay now()
